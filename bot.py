@@ -169,7 +169,22 @@ def duracion(path):
 
 
 async def tts(texto, salida):
-    """Devuelve lista de palabras [(inicio_s, fin_s, palabra)]."""
+    """Devuelve lista de palabras [(inicio_s, fin_s, palabra)]. Reintenta si el servicio de voz falla."""
+    esperas = [5, 15, 30, 60, 120, 240]
+    for espera in esperas + [None]:
+        try:
+            palabras = await _tts_una(texto, salida)
+            if palabras and os.path.getsize(salida) > 1000:
+                return palabras
+            raise RuntimeError("audio vacío")
+        except Exception as e:
+            if espera is None:
+                raise
+            print(f"[voz] fallo ({e.__class__.__name__}: {str(e)[:150]}); reintento en {espera}s")
+            await asyncio.sleep(espera)
+
+
+async def _tts_una(texto, salida):
     com = edge_tts.Communicate(texto, VOZ, rate=VELOCIDAD, boundary="WordBoundary")
     palabras = []
     with open(salida, "wb") as f:
