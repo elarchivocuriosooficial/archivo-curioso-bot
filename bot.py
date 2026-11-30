@@ -671,7 +671,12 @@ def main():
     if "INSTAGRAM" in plataformas and ig_disponible():
         renovar_token_instagram()
         try:
-            hechos["INSTAGRAM"] = publicar_instagram(str(video), caption)
+            try:
+                hechos["INSTAGRAM"] = publicar_instagram(str(video), caption)
+            except Exception as e1:
+                print(f"[instagram] primer intento fallido, reintento con contenedor nuevo: {e1}")
+                time.sleep(30)
+                hechos["INSTAGRAM"] = publicar_instagram(str(video), caption)
             plataformas.remove("INSTAGRAM")
         except Exception as e:
             # si falla (p. ej. token caducado), Instagram vuelve a ir por bundle
