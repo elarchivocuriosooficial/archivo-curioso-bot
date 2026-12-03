@@ -245,5 +245,17 @@
   "youtube_via": "bundle",
   "fecha": "2026-12-02T20:02",
   "origen": "cola"
+ },
+ {
+  "id": "2026-11-26-faro-flannan",
+  "titulo": "El faro escocés donde desaparecieron sus tres fareros",
+  "redes": [
+   "INSTAGRAM",
+   "TIKTOK",
+   "YOUTUBE"
+  ],
+  "youtube_via": "bundle",
+  "fecha": "2026-12-03T20:02",
+  "origen": "cola"
  }
 ]
