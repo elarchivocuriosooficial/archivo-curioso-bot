@@ -257,5 +257,17 @@
   "youtube_via": "bundle",
   "fecha": "2026-12-03T20:02",
   "origen": "cola"
+ },
+ {
+  "id": "2026-11-26-gran-niebla-londres",
+  "titulo": "La niebla que mató a miles de personas en Londres",
+  "redes": [
+   "INSTAGRAM",
+   "TIKTOK",
+   "YOUTUBE"
+  ],
+  "youtube_via": "bundle",
+  "fecha": "2026-12-04T19:09",
+  "origen": "cola"
  }
 ]
