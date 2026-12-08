@@ -291,5 +291,15 @@
   "youtube_via": "bundle",
   "fecha": "2026-12-07T19:08",
   "origen": "cola"
+ },
+ {
+  "id": "2026-11-30-explosion-halifax",
+  "titulo": "La explosión de Halifax",
+  "redes": [
+   "INSTAGRAM"
+  ],
+  "youtube_via": "bundle",
+  "fecha": "2026-12-08T19:01",
+  "origen": "cola"
  }
 ]
